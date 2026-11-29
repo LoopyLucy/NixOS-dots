@@ -24,6 +24,7 @@
 
             NIXOS_OZONE_WL = 1;
             NIXPKGS_ALLOW_UNFREE = 1;
+            NIXPKGS_ALLOW_INSECURE = 1;
             SHELL = "zsh";
         };
 
@@ -65,6 +66,9 @@
         qalculate-qt
         pixelorama
         godot
+        unityhub
+        opentrack
+        wine
         #openrgb
 
         #Games
@@ -104,9 +108,20 @@
         #Fonts
         meslo-lgs-nf
         nerd-fonts.jetbrains-mono
+        noto-fonts
+        noto-fonts-cjk-sans
+        noto-fonts-color-emoji
     ];
 
-    gtk.gtk4.theme = null;
+    gtk = {
+        
+        enable = true;
+        gtk4.theme = null;
+        font = {
+            name = "Noto Sans";
+            size = 10;
+        };
+    };
 
     xdg.mimeApps = {
         enable = true;
@@ -114,6 +129,8 @@
             "text/html" = "zen-beta.desktop";
             "x-scheme-handler/http" = "zen-beta.desktop";
             "x-scheme-handler/https" = "zen-beta.desktop";
+            "x-scheme-handler/nxm" = "Vortex Mod Manager.desktop";
+            "x-scheme-handler/unityhub" = "unityhub.desktop";
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "writer.desktop";
             "inode/directory" = ["thunar.desktop"];
             "x-scheme-handler/file" = [ "thunar.desktop" ];
@@ -143,10 +160,12 @@
         extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
         config = {
             common = {
-            default = [ "hyprland" "gtk" ];
+                default = [ "hyprland" "gtk" ];
             };
             hyprland = {
-            default = [ "hyprland" "gtk" ];
+                default = [ "hyprland" "gtk" ];
+                "org.freedesktop.impl.ScreenCast" = "hyprland";
+                "org.freedesktop.impl.Screenshot" = "hyprland";
             };
         };
     };
@@ -221,6 +240,7 @@
             "terminal.integrated.fontLigatures.enabled" = true;
             "git.confirmSync" = false;
             "git.enableSmartCommit" = true;
+            "chat.mcp.gallery.enabled" = true;
         };
     };
 

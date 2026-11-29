@@ -298,6 +298,7 @@
             
             XDG_CURRENT_DESKTOP = "Hyprland";
             XDG_SESSION_DESKTOP = "Hyprland";
+            XDG_SESSION_TYPE = "wayland";
 
             QT_QPA_PLATFORMTHEME = "qt6ct";
             XDG_MENU_PREFIX = "arch-";
@@ -335,6 +336,8 @@
             glib
             usbutils
             openjdk17
+            openjdk25
+            openjdk8
             temurin-bin-21
             temurin-bin-17
             temurin-bin-11
@@ -351,6 +354,7 @@
             rcon-cli
             sqlite
             steamcmd
+            filezilla
         ];
 
         shells = with pkgs; [ 

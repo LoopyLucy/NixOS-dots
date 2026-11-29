@@ -22,6 +22,12 @@
             package = pkgs.papirus-icon-theme;
         };
 
+        cursorTheme = {
+            name = "Bibata-Modern-Classic";
+            package = pkgs.bibata-cursors;
+            size = 24;
+        };
+
         gtk3.extraCss = (builtins.readFile ./colours.css);
         gtk4.extraCss = (builtins.readFile ./colours.css);
     };
